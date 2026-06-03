@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Files{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "main/_sidebar.html" %}
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="sidebarToggle"><i data-lucide="menu"></i></button>
+      <div class="topbar__search">
+        <i data-lucide="search"></i>
+        <input type="text" placeholder="Search files…" id="searchInput" />
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme"><i data-lucide="sun"></i></button>
+        <button class="icon-btn" id="viewToggle" title="Toggle view"><i data-lucide="grid-2x2"></i></button>
+        <div class="avatar" title="{{ current_user.username }}">{{ current_user.username[0]|upper }}</div>
+      </div>
+    </header>
+
+    <div class="content-body">
+      <div class="page-header">
+        <h1>My Files</h1>
+        <p>All your uploaded files are listed here for download and delete.</p>
+      </div>
+
+      {% if files %}
+      <div class="file-grid" id="fileGrid">
+        {% for file in files %}
+        <div class="file-card" data-name="{{ file.filename.lower() }}">
+          <div class="file-card__icon file-card__icon--{{ file.icon_class }}">
+            <i data-lucide="{{ file.icon_class }}"></i>
+          </div>
+          <div class="file-card__info">
+            <p class="file-card__name" title="{{ file.filename }}">{{ file.filename }}</p>
+            <p class="file-card__meta">{{ file.size_display }} · {{ file.uploaded_at.strftime('%b %d, %Y') }}</p>
+          </div>
+          <div class="file-card__actions">
+            <a href="{{ url_for('upload.download', file_id=file.id) }}" class="icon-btn icon-btn--sm" title="Download"><i data-lucide="download"></i></a>
+            <form method="POST" action="{{ url_for('upload.delete', file_id=file.id) }}" onsubmit="return confirm('Delete «{{ file.filename }}»?')">
+              <button type="submit" class="icon-btn icon-btn--sm icon-btn--danger" title="Delete"><i data-lucide="trash-2"></i></button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i data-lucide="inbox"></i>
+        <p>No files found</p>
+        <span>Upload files from the dashboard to see them here.</span>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

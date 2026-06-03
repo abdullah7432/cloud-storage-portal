@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Shared Files{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "main/_sidebar.html" %}
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="sidebarToggle"><i data-lucide="menu"></i></button>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme"><i data-lucide="sun"></i></button>
+        <div class="avatar" title="{{ current_user.username }}">{{ current_user.username[0]|upper }}</div>
+      </div>
+    </header>
+
+    <div class="content-body">
+      <div class="page-header">
+        <h1>Shared Files</h1>
+        <p>Shared files will appear here when the feature is enabled.</p>
+      </div>
+
+      <div class="empty-state">
+        <i data-lucide="users"></i>
+        <p>No shared files yet</p>
+        <span>Share files with other users and they will appear here.</span>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__brand">
+    <div class="brand-icon"><i data-lucide="cloud"></i></div>
+    <span class="brand-name">CloudVault</span>
+  </div>
+
+  <nav class="sidebar__nav">
+    <a href="{{ url_for('main.dashboard') }}" class="nav-item {% if request.path == url_for('main.dashboard') %}nav-item--active{% endif %}">
+      <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+    </a>
+    <a href="{{ url_for('main.my_files') }}" class="nav-item {% if request.path == url_for('main.my_files') %}nav-item--active{% endif %}">
+      <i data-lucide="folder"></i><span>My Files</span>
+    </a>
+    <a href="{{ url_for('main.shared') }}" class="nav-item {% if request.path == url_for('main.shared') %}nav-item--active{% endif %}">
+      <i data-lucide="share-2"></i><span>Shared</span>
+    </a>
+    <a href="{{ url_for('main.starred') }}" class="nav-item {% if request.path == url_for('main.starred') %}nav-item--active{% endif %}">
+      <i data-lucide="star"></i><span>Starred</span>
+    </a>
+    <a href="{{ url_for('main.trash') }}" class="nav-item {% if request.path == url_for('main.trash') %}nav-item--active{% endif %}">
+      <i data-lucide="trash-2"></i><span>Trash</span>
+    </a>
+  </nav>
+
+  <div class="sidebar__divider"></div>
+
+  <div class="storage-widget">
+    <div class="storage-widget__header">
+      <i data-lucide="hard-drive"></i>
+      <span>Storage</span>
+      <span class="storage-widget__pct">{{ stats.used_pct }}%</span>
+    </div>
+    <div class="storage-bar">
+      <div class="storage-bar__fill" style="width: {{ stats.used_pct }}%;" data-pct="{{ stats.used_pct }}"></div>
+    </div>
+    <p class="storage-widget__label">
+      {{ stats.used_display }} of {{ stats.quota_display }} used
+    </p>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <a href="{{ url_for('main.profile') }}" class="nav-item">
+    <i data-lucide="user"></i><span>Profile</span>
+  </a>
+  <a href="{{ url_for('auth.logout') }}" class="nav-item nav-item--danger">
+    <i data-lucide="log-out"></i><span>Sign Out</span>
+  </a>
+
+  <div class="sidebar__footer">
+    <small>Cloud Storage Portal © 2026 | Designed & Developed by Muhammad Abdullah</small>
+  </div>
+</aside>

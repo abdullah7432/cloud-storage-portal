@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "main/_sidebar.html" %}
+
+  <!-- ── MAIN CONTENT ──────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="sidebarToggle">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="topbar__search">
+        <i data-lucide="search"></i>
+        <input type="text" placeholder="Search files…" id="searchInput" />
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <button class="icon-btn" id="viewToggle" title="Toggle view">
+          <i data-lucide="grid-2x2"></i>
+        </button>
+        <div class="avatar" title="{{ current_user.username }}">
+          {{ current_user.username[0].upper() }}
+        </div>
+      </div>
+    </header>
+
+    <div class="content-body">
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--blue">
+            <i data-lucide="files"></i>
+          </div>
+          <div>
+            <p class="stat-card__value">{{ stats.total_files }}</p>
+            <p class="stat-card__label">Total files</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--cyan">
+            <i data-lucide="database"></i>
+          </div>
+          <div>
+            <p class="stat-card__value">{{ stats.used_display }}</p>
+            <p class="stat-card__label">Used storage</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--green">
+            <i data-lucide="cloud"></i>
+          </div>
+          <div>
+            <p class="stat-card__value">{{ stats.free_display }}</p>
+            <p class="stat-card__label">Available</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon stat-card__icon--purple">
+            <i data-lucide="hard-drive"></i>
+          </div>
+          <div>
+            <p class="stat-card__value">{{ stats.quota_display }}</p>
+            <p class="stat-card__label">Total quota</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload zone -->
+      <div class="upload-zone glass" id="dropZone">
+        <form method="POST" action="{{ url_for('upload.upload') }}"
+              enctype="multipart/form-data" id="uploadForm">
+          <div class="upload-zone__inner">
+            <div class="upload-zone__icon">
+              <i data-lucide="upload-cloud"></i>
+            </div>
+            <p class="upload-zone__title">Drop files here to upload</p>
+            <p class="upload-zone__sub">or click to browse — up to 100 MB per file</p>
+            <input type="file" name="files" id="fileInput" multiple hidden />
+            <button type="button" class="btn btn--outline" onclick="document.getElementById('fileInput').click()">
+              <i data-lucide="folder-open"></i> Browse files
+            </button>
+          </div>
+          <div class="upload-zone__progress" id="uploadProgress" hidden>
+            <div class="upload-zone__progress-bar" id="uploadProgressBar"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Files section -->
+      <div class="files-section">
+        <div class="files-section__header">
+          <h2>My Files</h2>
+          <span class="badge">{{ files|length }}</span>
+        </div>
+
+        {% if files %}
+        <div class="file-grid" id="fileGrid">
+          {% for file in files %}
+          <div class="file-card" data-name="{{ file.filename.lower() }}">
+            <div class="file-card__icon file-card__icon--{{ file.icon_class }}">
+              <i data-lucide="{{ file.icon_class }}"></i>
+            </div>
+            <div class="file-card__info">
+              <p class="file-card__name" title="{{ file.filename }}">{{ file.filename }}</p>
+              <p class="file-card__meta">{{ file.size_display }} · {{ file.uploaded_at.strftime('%b %d, %Y') }}</p>
+            </div>
+            <div class="file-card__actions">
+              <a href="{{ url_for('upload.download', file_id=file.id) }}"
+                 class="icon-btn icon-btn--sm" title="Download">
+                <i data-lucide="download"></i>
+              </a>
+              <form method="POST" action="{{ url_for('upload.delete', file_id=file.id) }}"
+                    onsubmit="return confirm('Delete «{{ file.filename }}»?')">
+                <button type="submit" class="icon-btn icon-btn--sm icon-btn--danger" title="Delete">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+          <i data-lucide="inbox"></i>
+          <p>Your vault is empty</p>
+          <span>Upload your first file using the area above</span>
+        </div>
+        {% endif %}
+      </div>
+
+    </div><!-- /content-body -->
+  </main>
+</div><!-- /app-shell -->
+{% endblock %}

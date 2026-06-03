@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="auth-bg">
+    <div class="auth-bg__orb auth-bg__orb--1"></div>
+    <div class="auth-bg__orb auth-bg__orb--2"></div>
+    <div class="auth-bg__orb auth-bg__orb--3"></div>
+    <div class="auth-bg__grid"></div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-card__brand">
+      <div class="brand-icon"><i data-lucide="cloud"></i></div>
+      <span class="brand-name">CloudVault</span>
+    </div>
+
+    <h1 class="auth-card__title">Welcome back</h1>
+    <p class="auth-card__sub">Sign in to access your files</p>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" class="auth-form">
+      <div class="field">
+        <label for="email">Email address</label>
+        <div class="field__input-wrap">
+          <i data-lucide="mail"></i>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="field__input-wrap">
+          <i data-lucide="lock"></i>
+          <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+          <button type="button" class="field__eye" onclick="togglePw(this)"><i data-lucide="eye"></i></button>
+        </div>
+      </div>
+
+      <div class="field field--row">
+        <label class="checkbox-label">
+          <input type="checkbox" name="remember" />
+          <span>Remember me</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">
+        <i data-lucide="log-in"></i> Sign In
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Don't have an account? <a href="{{ url_for('auth.register') }}">Create one</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="auth-bg">
+    <div class="auth-bg__orb auth-bg__orb--1"></div>
+    <div class="auth-bg__orb auth-bg__orb--2"></div>
+    <div class="auth-bg__orb auth-bg__orb--3"></div>
+    <div class="auth-bg__grid"></div>
+  </div>
+
+  <div class="auth-card auth-card--wide">
+    <div class="auth-card__brand">
+      <div class="brand-icon"><i data-lucide="cloud"></i></div>
+      <span class="brand-name">CloudVault</span>
+    </div>
+
+    <h1 class="auth-card__title">Create your vault</h1>
+    <p class="auth-card__sub">10 GB free storage, no credit card needed</p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}" class="auth-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="field__input-wrap">
+          <i data-lucide="user"></i>
+          <input type="text" id="username" name="username" placeholder="cooluser99" required autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <div class="field__input-wrap">
+          <i data-lucide="mail"></i>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="field__input-wrap">
+          <i data-lucide="lock"></i>
+          <input type="password" id="password" name="password" placeholder="Min. 8 characters" required autocomplete="new-password" />
+          <button type="button" class="field__eye" onclick="togglePw(this)"><i data-lucide="eye"></i></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="confirm_password">Confirm password</label>
+        <div class="field__input-wrap">
+          <i data-lucide="shield-check"></i>
+          <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password" required autocomplete="new-password" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">
+        <i data-lucide="user-plus"></i> Create Account
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

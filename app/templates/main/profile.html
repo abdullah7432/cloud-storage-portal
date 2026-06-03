@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "main/_sidebar.html" %}
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="sidebarToggle"><i data-lucide="menu"></i></button>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme"><i data-lucide="sun"></i></button>
+        <div class="avatar" title="{{ current_user.username }}">{{ current_user.username[0]|upper }}</div>
+      </div>
+    </header>
+
+    <div class="content-body">
+      <div class="page-header">
+        <h1>Profile</h1>
+        <p>Manage your account and see developer details.</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card__avatar">{{ current_user.username[0]|upper }}</div>
+        <div class="profile-card__info">
+          <h2>{{ current_user.username }}</h2>
+          <p>{{ current_user.email }}</p>
+          <p><strong>Storage used:</strong> {{ stats.used_display }} / {{ stats.quota_display }}</p>
+        </div>
+      </div>
+
+      <div class="profile-note">
+        <h3>Portal Overview</h3>
+        <p>A multi-tenant cloud storage platform built with Flask and AWS, providing secure file management, storage monitoring, and user access control.</p>
+        <p><strong>Cloud Storage Portal © 2026 | Designed & Developed by Muhammad Abdullah</strong></p>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
